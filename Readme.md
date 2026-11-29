@@ -70,7 +70,7 @@ The system consists of the following major subsystems:
 
 
 
-!\[Overall Simulink Block Diagram](Images/Block Diagram.png)
+!\[Overall Simulink Block Diagram](Images/Block%20Diagram.png)
 
 
 
@@ -178,17 +178,11 @@ The charging current reference is determined using:
 
 
 
-\\\[
-
-I\_{\\text{ref}}=I\_{\\text{base}}\\times\\text{Charge Priority}
-
-\\]
+$$I\_{\\text{ref}} = I\_{\\text{base}} \\times \\text{Charge Priority}$$
 
 
 
 This allows the charging current reference to be adjusted dynamically according to battery SOC and temperature.
-
-
 
 
 
@@ -262,7 +256,7 @@ When a battery reaches the SOC threshold or becomes unavailable due to thermal p
 
 
 
-\*\*Observation:\*\* On reaching the cutoff SOC value(i.e. 90%) the battery stops charging.
+\*\*Observation:\*\* On reaching the cutoff SOC value (i.e., 90%) the battery stops charging.
 
 
 
@@ -286,7 +280,7 @@ When a battery reaches the SOC threshold or becomes unavailable due to thermal p
 
 
 
-\*\*Observation:\*\* On reaching the cutoff Temperature value(i.e. 50 degree Celsius) the battery stops charging and starts to cool.
+\*\*Observation:\*\* On reaching the cutoff Temperature value (i.e., 50°C) the battery stops charging and starts to cool.
 
 
 
@@ -353,8 +347,4 @@ The model integrates these functionalities with an existing bidirectional EV cha
 \- Real-time implementation using microcontrollers or DSP platforms.
 
 \- Integration of communication protocols for battery monitoring and station management.
-
-
-
-
 
