@@ -2,7 +2,7 @@
 
 
 
-\## Overview
+## Overview
 
 
 
@@ -18,27 +18,27 @@ The objective is to improve battery utilization, charging management, thermal sa
 
 
 
-\## Objectives
+## Objectives
 
 
 
-\- Develop a multi-battery, multi-port battery swapping station model.
+- Develop a multi-battery, multi-port battery swapping station model.
 
-\- Implement dynamic battery-to-port assignment.
+- Implement dynamic battery-to-port assignment.
 
-\- Develop a fuzzy logic-based charging priority controller.
+- Develop a fuzzy logic-based charging priority controller.
 
-\- Manage battery charging based on SOC and temperature.
+- Manage battery charging based on SOC and temperature.
 
-\- Implement battery thermal protection with trip and reset thresholds.
+- Implement battery thermal protection with trip and reset thresholds.
 
-\- Enable bidirectional power flow through the existing G2V/V2G system.
+- Enable bidirectional power flow through the existing G2V/V2G system.
 
-\- Analyze battery SOC and temperature behavior during charging and swapping operations.
+- Analyze battery SOC and temperature behavior during charging and swapping operations.
 
 
 
-\## System Architecture
+## System Architecture
 
 
 
@@ -46,35 +46,35 @@ The system consists of the following major subsystems:
 
 
 
-1\. \*\*Grid-Connected Bidirectional EV Charger\*\* – Handles AC/DC conversion and bidirectional power flow.
+1. **Grid-Connected Bidirectional EV Charger** – Handles AC/DC conversion and bidirectional power flow.
 
-2\. \*\*Battery Swapping Matrix\*\* – Enables six batteries to connect dynamically to any of four charging ports.
+2. **Battery Swapping Matrix** – Enables six batteries to connect dynamically to any of four charging ports.
 
-3\. \*\*Battery Assignment Algorithm\*\* – Selects eligible batteries and assigns them to available ports without duplicate assignments.
+3. **Battery Assignment Algorithm** – Selects eligible batteries and assigns them to available ports without duplicate assignments.
 
-4\. \*\*Fuzzy Logic Controller\*\* – Determines charging priority based on SOC and temperature.
+4. **Fuzzy Logic Controller** – Determines charging priority based on SOC and temperature.
 
-5\. \*\*Battery Protection System\*\* – Disconnects batteries when temperature exceeds the specified safety threshold.
+5. **Battery Protection System** – Disconnects batteries when temperature exceeds the specified safety threshold.
 
-6\. \*\*Battery Feedback Selection\*\* – Routes SOC, voltage, current and temperature feedback from the assigned battery to the corresponding charging controller.
+6. **Battery Feedback Selection** – Routes SOC, voltage, current and temperature feedback from the assigned battery to the corresponding charging controller.
 
-7\. \*\*Charging Port Controllers\*\* – Independently control charging current for the connected batteries.
-
-
-
-\## Block Diagram
+7. **Charging Port Controllers** – Independently control charging current for the connected batteries.
 
 
 
-\### Overall Simulink Model
+## Block Diagram
 
 
 
-!\[Overall Simulink Block Diagram](Images/Block%20Diagram.png)
+### Overall Simulink Model
 
 
 
-\## Battery Swapping Configuration
+![Overall Simulink Block Diagram](Images/Block%20Diagram.png)
+
+
+
+## Battery Swapping Configuration
 
 
 
@@ -108,7 +108,7 @@ The assignment algorithm ensures that a battery is not connected to multiple por
 
 
 
-\## Battery Assignment Algorithm
+## Battery Assignment Algorithm
 
 
 
@@ -116,19 +116,19 @@ The battery assignment subsystem evaluates the SOC and availability of each batt
 
 
 
-\### Assignment Criteria
+### Assignment Criteria
 
 
 
-\- Batteries are evaluated according to predefined assignment priority.
+- Batteries are evaluated according to predefined assignment priority.
 
-\- Batteries exceeding the SOC assignment threshold are excluded from charging.
+- Batteries exceeding the SOC assignment threshold are excluded from charging.
 
-\- Thermally tripped batteries are marked unavailable.
+- Thermally tripped batteries are marked unavailable.
 
-\- A battery already assigned to another port cannot be assigned again.
+- A battery already assigned to another port cannot be assigned again.
 
-\- If no eligible battery is available, the corresponding port remains disconnected.
+- If no eligible battery is available, the corresponding port remains disconnected.
 
 
 
@@ -136,7 +136,7 @@ The selected battery index is decoded into switching signals to establish the re
 
 
 
-\## Fuzzy Logic-Based Charging Priority
+## Fuzzy Logic-Based Charging Priority
 
 
 
@@ -144,7 +144,7 @@ A Mamdani-type fuzzy logic controller is implemented to determine charging prior
 
 
 
-\### Inputs
+### Inputs
 
 
 
@@ -158,7 +158,7 @@ A Mamdani-type fuzzy logic controller is implemented to determine charging prior
 
 
 
-\### Output
+### Output
 
 
 
@@ -178,7 +178,8 @@ The charging current reference is determined using:
 
 
 
-$$I\_{\\text{ref}} = I\_{\\text{base}} \\times \\text{Charge Priority}$$
+$$I_{\text{ref}} = I_{\text{base}} \times \text{Charge Priority}$$
+
 
 
 
@@ -186,7 +187,7 @@ This allows the charging current reference to be adjusted dynamically according 
 
 
 
-\## Battery Thermal Protection
+## Battery Thermal Protection
 
 
 
@@ -194,7 +195,7 @@ An independent thermal protection subsystem continuously monitors the temperatur
 
 
 
-\### Protection Logic
+### Protection Logic
 
 
 
@@ -218,7 +219,7 @@ A disconnected battery can cool toward ambient temperature through the battery t
 
 
 
-\## Battery Swapping Operation
+## Battery Swapping Operation
 
 
 
@@ -226,17 +227,17 @@ The battery swapping operation is implemented through dynamic switching control.
 
 
 
-1\. The assignment algorithm selects an eligible battery.
+1. The assignment algorithm selects an eligible battery.
 
-2\. The battery selection signal is decoded.
+2. The battery selection signal is decoded.
 
-3\. The corresponding positive and negative switching paths are activated.
+3. The corresponding positive and negative switching paths are activated.
 
-4\. Battery feedback signals are routed to the appropriate port controller.
+4. Battery feedback signals are routed to the appropriate port controller.
 
-5\. The fuzzy logic controller calculates charging priority.
+5. The fuzzy logic controller calculates charging priority.
 
-6\. The charging controller regulates the battery charging current.
+6. The charging controller regulates the battery charging current.
 
 
 
@@ -244,81 +245,59 @@ When a battery reaches the SOC threshold or becomes unavailable due to thermal p
 
 
 
-\## Simulation Results
+## Simulation Results
 
 
 
-\### 1. Battery To be Swapped Based On SOC
+### 1. Battery To be Swapped Based On SOC
 
 
 
-!\[Battery To be Swapped Based On SOC](Images/SOC\_1.jpg)
+![Battery To be Swapped Based On SOC](Images/SOC_1.jpg)
 
 
 
-\*\*Observation:\*\* On reaching the cutoff SOC value (i.e., 90%) the battery stops charging.
+**Observation:** On reaching the cutoff SOC value (i.e., 90%) the battery stops charging.
 
 
 
-\### 2. SOC of Swapped Battery
+### 2. SOC of Swapped Battery
 
 
 
-!\[SOC of Swapped Battery](Images/SOC\_5.jpg)
+![SOC of Swapped Battery](Images/SOC_5.jpg)
 
 
 
-\*\*Observation:\*\* The swapped battery starts charging the moment previous battery stops.
+**Observation:** The swapped battery starts charging the moment previous battery stops.
 
 
 
-\### 3. Battery To be Swapped Based On Temperature
+### 3. Battery To be Swapped Based On Temperature
 
 
 
-!\[Battery To be Swapped Based On Temperature](Images/Temp\_2.jpg)
+![Battery To be Swapped Based On Temperature](Images/Temp_2.jpg)
 
 
 
-\*\*Observation:\*\* On reaching the cutoff Temperature value (i.e., 50°C) the battery stops charging and starts to cool.
+**Observation:** On reaching the cutoff Temperature value (i.e., 50°C) the battery stops charging and starts to cool.
 
 
 
-\### 4. Temperature of Swapped Battery
+### 4. Temperature of Swapped Battery
 
 
 
-!\[Temperature of Swapped Battery](Images/Temp\_4.jpg)
+![Temperature of Swapped Battery](Images/Temp_4.jpg)
 
 
 
-\*\*Observation:\*\* The swapped battery starts charging the moment previous battery stops.
+**Observation:** The swapped battery starts charging the moment previous battery stops.
 
 
 
-\## Technologies Used
-
-
-
-\- MATLAB
-
-\- Simulink
-
-\- Simscape Electrical
-
-\- Fuzzy Logic Toolbox
-
-\- MATLAB Function Blocks
-
-\- Bidirectional DC-DC Converter
-
-\- Battery Models
-
-\- PWM-Based Switching Control
-
-
-
-\## Project Scope
+## Project Scope
 
 
 
@@ -330,21 +309,21 @@ The model integrates these functionalities with an existing bidirectional EV cha
 
 
 
-\## Future Improvements
+## Future Improvements
 
 
 
-\- Optimization of battery assignment based on SOC, temperature and battery health.
+- Optimization of battery assignment based on SOC, temperature and battery health.
 
-\- Incorporation of State of Health (SOH) estimation.
+- Incorporation of State of Health (SOH) estimation.
 
-\- Advanced thermal management strategies.
+- Advanced thermal management strategies.
 
-\- Adaptive fuzzy logic control.
+- Adaptive fuzzy logic control.
 
-\- Hardware implementation of the battery switching matrix.
+- Hardware implementation of the battery switching matrix.
 
-\- Real-time implementation using microcontrollers or DSP platforms.
+- Real-time implementation using microcontrollers or DSP platforms.
 
 \- Integration of communication protocols for battery monitoring and station management.
 
