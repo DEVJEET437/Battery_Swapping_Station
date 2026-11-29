@@ -1,4 +1,4 @@
-\# Fuzzy Logic Based Dynamic Power Management for a Multi-Battery EV Battery Swapping Station
+# Fuzzy Logic Based Dynamic Power Management for a Multi-Battery EV Battery Swapping Station
 
 
 
