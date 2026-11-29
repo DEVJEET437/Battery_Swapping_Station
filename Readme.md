@@ -66,11 +66,11 @@ The system consists of the following major subsystems:
 
 
 
-### Overall Simulink Model
+### Overall Block Diagram
 
 
 
-![Overall Simulink Block Diagram](Images/Block%20Diagram.png)
+![Overall Block Diagram](Images/Block%20Diagram.png)
 
 
 
@@ -78,25 +78,16 @@ The system consists of the following major subsystems:
 
 
 
-| Parameter | Configuration |
-
-|---|---|
-
-| Number of batteries | 6 |
-
-| Number of charging ports | 4 |
-
-| Battery identifiers | B0–B5 |
-
-| Charging port identifiers | P0–P3 |
-
-| Battery-port combinations | 24 |
-
-| Switching elements | 48 Ideal Switches |
-
-| Assignment | Dynamic |
-
-| Duplicate assignment | Prevented |
+| Parameter                 | Configuration     |
+|---------------------------|-------------------|
+| Number of batteries       | 6                 |
+| Number of charging ports  | 4                 |
+| Battery identifiers       | B0–B5             |
+| Charging port identifiers | P0–P3             |
+| Battery-port combinations | 24                |
+| Switching elements        | 48 Ideal Switches |
+| Assignment                | Dynamic           |
+| Duplicate assignment      | Prevented         |
 
 
 
@@ -148,13 +139,10 @@ A Mamdani-type fuzzy logic controller is implemented to determine charging prior
 
 
 
-| Input | Membership Functions |
-
-|---|---|
-
-| State of Charge (SOC) | Low, Medium, High |
-
-| Battery Temperature | Normal, Warm, Hot |
+| Input                 | Membership Functions |
+|-----------------------|----------------------|
+| State of Charge (SOC) | Low, Medium, High    |
+| Battery Temperature   | Normal, Warm, Hot    |
 
 
 
@@ -162,10 +150,8 @@ A Mamdani-type fuzzy logic controller is implemented to determine charging prior
 
 
 
-| Output | Membership Functions |
-
-|---|---|
-
+| Output            | Membership Functions                   |
+|-------------------|----------------------------------------|
 | Charging Priority | Very Low, Low, Medium, High, Very High |
 
 
@@ -199,15 +185,11 @@ An independent thermal protection subsystem continuously monitors the temperatur
 
 
 
-| Condition | Action |
-
-|---|---|
-
-| Temperature ≥ 45°C | Battery trips and becomes unavailable |
-
-| Temperature ≤ 30°C | Battery protection resets |
-
-| Temperature between 30°C and 45°C | Retains previous trip state |
+| Condition                         | Action                                |
+|-----------------------------------|---------------------------------------|
+| Temperature ≥ 45°C                | Battery trips and becomes unavailable |
+| Temperature ≤ 30°C                | Battery protection resets             |
+| Temperature between 30°C and 45°C | Retains previous trip state           |
 
 
 
@@ -325,5 +307,5 @@ The model integrates these functionalities with an existing bidirectional EV cha
 
 - Real-time implementation using microcontrollers or DSP platforms.
 
-\- Integration of communication protocols for battery monitoring and station management.
+- Integration of communication protocols for battery monitoring and station management.
 
